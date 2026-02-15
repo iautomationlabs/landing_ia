@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Mode Defaults */
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+
+  --color-carbon-black: #0d0d0d;
+  /* Mapping legacy name to light bg */
+  /* Darker green for visibility on white, or keep neon? User said #00ff88. Let's keep neon but handle contrast. */
+  --color-neon-green: #00ff88;
+  /* Slightly darker for white bg readability if needed, but user wants neon. */
+  --color-secondary-gray: #4a4a4a;
+  --color-tertiary-gray: #f5f5f5;
+  --color-cyan-glow: #00d4ff;
+
+  /* Font mappings */
+  --font-inter: var(--font-inter);
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-jetbrains-mono: var(--font-jetbrains-mono);
+}
+
+.dark {
+  /* Dark Mode Overrides */
+  --background: #0d0d0d;
+  --foreground: #e5e5e5;
+}
+
+@theme {
+  --color-carbon-black: var(--color-carbon-black);
+  --color-neon-green: var(--color-neon-green);
+  --color-secondary-gray: var(--color-secondary-gray);
+  --color-tertiary-gray: var(--color-tertiary-gray);
+  --color-cyan-glow: var(--color-cyan-glow);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom animations keyframes */
+  @keyframes blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px var(--color-neon-green), 0 0 10px var(--color-neon-green);
+    }
+
+    50% {
+      box-shadow: 0 0 20px var(--color-neon-green), 0 0 30px var(--color-neon-green);
+    }
+  }
+}
+
+body {
+  background-color: var(--color-carbon-black);
+  color: var(--color-secondary-gray);
+  overflow-x: hidden;
+}
+
+/* Utilities for visual effects */
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.border-glow {
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.glass-panel {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shadow-glow-neon {
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00ff88;
+  border-radius: 10px;
+}
