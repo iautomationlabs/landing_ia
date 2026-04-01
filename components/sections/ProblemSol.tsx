@@ -1,8 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Clock, Copy, Database, Layers, ArrowRight } from "lucide-react";
-import { useModal } from "@/components/modal-context";
+import { type Variants, type Easing, motion } from "framer-motion";
+import { Clock, Copy, Database, Layers } from "lucide-react";
 
 const painPoints = [
     {
@@ -27,12 +26,14 @@ const painPoints = [
     },
 ];
 
-const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
+const cardVariants: Variants = {
+    hidden: { opacity: 0, scale: 0.95 },
     visible: (i: number) => ({
         opacity: 1,
-        y: 0,
-        transition: { delay: i * 0.1, duration: 0.6 }
+        scale: 1,
+        boxShadow: ["0px 0px 0px rgba(0,255,102,0)", "0px 0px 25px rgba(0,255,102,0.25)", "0px 0px 0px rgba(0,255,102,0)"],
+        borderColor: ["rgba(255,255,255,0.1)", "rgba(0,255,102,0.5)", "rgba(255,255,255,0.1)"],
+        transition: { delay: i * 0.15, duration: 0.6 }
     }),
     hover: {
         y: -10,
@@ -41,29 +42,25 @@ const cardVariants = {
 };
 
 export default function ProblemSol() {
-    const { openModal } = useModal();
 
     return (
-        <section className="py-20 bg-gray-50 dark:bg-carbon-black relative overflow-hidden transition-colors duration-300">
+        <section className="dark py-20 bg-zinc-950 relative overflow-hidden transition-colors duration-300">
             {/* Subtle grid background */}
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1a1a1a_1px,transparent_1px),linear-gradient(to_bottom,#1a1a1a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20 pointer-events-none" />
 
             <div className="container mx-auto px-4 relative z-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
+                    initial={{ opacity: 0, filter: "blur(10px)" }}
+                    whileInView={{ opacity: 1, filter: "blur(0px)" }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.4 }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-3xl md:text-5xl font-bold font-display text-gray-900 dark:text-white mb-6">
-                        ¿Cuántas horas ha perdido tu equipo esta semana en tareas que <span className="text-neon-green">la IA puede hacer?</span>
+                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-6">
+                        Tu equipo está perdiendo horas en tareas que <span className="text-[#00FF41]">la IA hace en segundos</span>
                     </h2>
-                    <p className="text-xl text-[#4b5563] dark:text-secondary-gray max-w-2xl mx-auto mb-8">
-                        Cada semana sin IA son horas perdidas, clientes sin atender y dinero que dejas sobre la mesa.
-                    </p>
-                    <p className="text-sm md:text-base text-gray-800 dark:text-gray-300 font-medium max-w-3xl mx-auto bg-white/50 dark:bg-white/5 py-2 px-4 rounded-full backdrop-blur-sm border border-gray-200 dark:border-white/10">
-                        ⚠️ El 73% de las PYMEs pierden más de 15 horas semanales en tareas que la IA puede automatizar
+                    <p className="text-base md:text-lg font-sans text-zinc-400 max-w-2xl mx-auto mb-8">
+                        Cada semana sin IA son horas perdidas, clientes sin atender y dinero que dejas sobre la mesa
                     </p>
                 </motion.div>
 
@@ -76,14 +73,14 @@ export default function ProblemSol() {
                             initial="hidden"
                             whileInView="visible"
                             whileHover="hover"
-                            viewport={{ once: true }}
-                            className="p-8 rounded-2xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-neon-green/50 hover:bg-white dark:hover:bg-white/10 transition-colors duration-300 group cursor-default shadow-lg dark:shadow-none"
+                            viewport={{ once: true, margin: "-50px" }}
+                            className="p-8 rounded-2xl bg-zinc-900/50 backdrop-blur-xl border-[0.5px] border-zinc-800 hover:border-[#00FF41]/50 transition-colors duration-300 group cursor-default shadow-lg"
                         >
-                            <div className="mb-6 p-4 rounded-full bg-white dark:bg-carbon-black border border-gray-200 dark:border-white/10 w-fit group-hover:border-neon-green/50 transition-colors shadow-sm dark:shadow-none">
+                            <div className="mb-6 p-4 rounded-full bg-zinc-800/50 border-[0.5px] border-zinc-700 w-fit group-hover:border-[#00FF41]/50 transition-colors shadow-sm">
                                 {point.icon}
                             </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-neon-green transition-colors">{point.title}</h3>
-                            <p className="text-[#4b5563] dark:text-[#9ca3af] leading-relaxed">
+                            <h3 className="text-xl font-semibold text-white tracking-wide mb-2 group-hover:text-[#00FF41] transition-colors">{point.title}</h3>
+                            <p className="text-sm md:text-base font-sans text-zinc-400 leading-relaxed">
                                 {point.description}
                             </p>
                         </motion.div>
@@ -91,26 +88,46 @@ export default function ProblemSol() {
                 </div>
 
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5, duration: 0.8 }}
+                    initial={{ opacity: 0, filter: "blur(10px)" }}
+                    whileInView={{ opacity: 1, filter: "blur(0px)" }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ delay: 0.5, duration: 0.4 }}
                     className="text-center mt-12 flex flex-col items-center gap-8"
                 >
-                    <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                        Nosotros implementamos la IA. <span className="text-neon-green">Tú recoges los resultados.</span>
+                    <p className="text-2xl font-bold font-sans tracking-tight text-white">
+                        Nosotros implementamos la IA. <span className="text-[#00FF41]">Tú recoges los resultados.</span>
                     </p>
 
-                    <button
-                        onClick={openModal}
-                        className="group relative px-10 py-5 bg-transparent border-2 border-neon-green text-green-700 dark:text-neon-green font-black uppercase text-[15px] tracking-widest rounded-xl hover:text-black transition-colors duration-300 overflow-hidden flex items-center gap-3 active:scale-95"
+                    <a
+                        href="#contacto"
+                        className="
+              group relative px-10 py-5 rounded-xl
+              bg-zinc-900/50 backdrop-blur-xl
+              border-[0.5px] border-zinc-800
+              text-[#00FF41] font-sans font-black text-[15px] tracking-widest
+              shadow-[0_0_14px_rgba(0,255,65,0.2)]
+              transition-all duration-300
+              hover:border-[#00FF41]
+              hover:shadow-[0_0_30px_rgba(0,255,65,0.5)]
+              hover:bg-[#00FF41]/10
+              hover:text-white
+              active:scale-95
+              overflow-hidden
+              flex items-center gap-3
+            "
                     >
-                        <span className="absolute inset-0 w-0 bg-neon-green transition-all duration-300 ease-out group-hover:w-full" />
-                        <span className="relative z-10 flex items-center gap-3">
-                            QUIERO MI ANÁLISIS GRATUITO
-                            <ArrowRight className="w-5 h-5" />
+                        {/* Neon fill sweep on hover */}
+                        <span
+                            className="
+                absolute inset-0 w-0 bg-[#00FF66]/20
+                transition-all duration-500 ease-out
+                group-hover:w-full
+              "
+                        />
+                        <span className="relative z-10 flex items-center">
+                            Optimizar mi Empresa
                         </span>
-                    </button>
+                    </a>
                 </motion.div>
             </div>
         </section>

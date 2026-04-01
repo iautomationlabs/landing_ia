@@ -1,93 +1,164 @@
 "use client";
 
-import { motion } from "framer-motion";
-import ParticlesBackground from "@/components/ui/ParticlesBackground";
+import { type Variants, motion } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { useModal } from "@/components/modal-context";
+import NeonNeuralNetwork from "@/components/ui/NeonNeuralNetwork";
+
+// ─── Animation Variants (skill_framer_motion.md: spring stiffness:100, damping:20) ───
+
+const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+        transition: {
+            staggerChildren: 0.12,
+            delayChildren: 0.1,
+        },
+    },
+};
+
+const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 32 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { type: "spring" as const, stiffness: 100, damping: 20 },
+    },
+};
+
+// ─── Component ────────────────────────────────────────────────────────────────
 
 export default function Hero() {
-    const { openModal } = useModal();
 
     return (
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white dark:bg-carbon-black text-center px-4">
-            {/* Background */}
-            <ParticlesBackground />
+        // bg-black: Zebra striping effect
+        <section className="relative min-h-screen w-full flex flex-col items-center justify-center pt-32 overflow-hidden bg-zinc-950 text-center px-4 dark">
+            <div className="absolute inset-0 z-0">
+                <NeonNeuralNetwork />
+            </div>
 
-            <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-8">
-                {/* Scarcity Badge */}
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="px-4 py-1.5 rounded-full border border-neon-green/50 bg-transparent text-green-700 dark:text-neon-green text-xs md:text-sm font-medium tracking-wide shadow-[0_0_10px_rgba(0,255,136,0.2)] animate-pulse"
-                >
-                    ⚡ Solo trabajamos con 5 empresas nuevas al mes
+            {/* ── Text Legibility Overlay (ui_ux_agent) ── */}
+            <div
+                className="absolute inset-0 pointer-events-none z-0"
+                style={{
+                    background: "radial-gradient(circle at center, rgba(5,5,5,0.8) 0%, rgba(5,5,5,0) 70%)"
+                }}
+            />
+
+            {/* ── Content ── */}
+            <motion.div
+                className="relative z-10 max-w-5xl mx-auto flex flex-col items-center gap-8"
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+            >
+                {/* Badge — Glassmorphism (ui_ux_agent) */}
+                <motion.div variants={itemVariants}>
+                    <div
+                        className="
+              relative overflow-hidden px-5 py-2 rounded-full
+              bg-zinc-800/50 backdrop-blur-md
+              border-[0.5px] border-zinc-700
+              text-[#00FF41] font-sans text-xs md:text-sm font-medium tracking-wide
+              shadow-[0_0_12px_rgba(0,255,102,0.15)]
+              transition-all duration-300
+              hover:border-[#00FF41]/70
+              hover:shadow-[0_0_22px_rgba(0,255,65,0.4)]\
+              cursor-default select-none
+            "
+                    >
+                        {/* Shimmer sweep */}
+                        <div className="absolute inset-0 animate-shimmer pointer-events-none" />
+                        <span className="relative z-10">⚡ Solo trabajamos con 5 empresas nuevas al mes</span>
+                    </div>
                 </motion.div>
 
                 {/* Title */}
-                <div className="font-display font-bold text-4xl md:text-6xl lg:text-7xl leading-tight text-gray-900 dark:text-white flex flex-col items-center">
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                    >
-                        IA en tu negocio
-                    </motion.div>
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.4, duration: 0.8 }}
-                        className="text-neon-green"
-                    >
-                        para que escales sin límites
-                    </motion.div>
-                </div>
+                <motion.h1
+                    variants={itemVariants}
+                    className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter text-white flex flex-col items-center gap-1 leading-tight px-2"
+                >
+                    <span>Escala con IA</span>
+                    <span className="text-[#00FF41]">sin aumentar tu plantilla</span>
+                </motion.h1>
 
                 {/* Subtitle */}
                 <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6, duration: 0.8 }}
-                    className="text-gray-600 dark:text-white/80 text-lg md:text-xl max-w-3xl text-center font-medium"
+                    variants={itemVariants}
+                    className="text-sm md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed mt-4 mb-4 text-center px-6"
                 >
-                    Agentes de IA y asistentes inteligentes para PYMEs que quieren ahorrar +10 horas semanales y facturar más.
+                    Agentes de IA inteligentes para PYMEs que quieren ahorrar +10 horas semanales y facturar más
                 </motion.p>
 
                 {/* Buttons */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8, duration: 0.8 }}
-                    className="flex flex-col sm:flex-row gap-4 mt-8"
+                    variants={itemVariants}
+                    className="flex flex-col sm:flex-row gap-4 mt-4"
                 >
-                    <button
-                        onClick={openModal}
-                        className="group relative px-10 py-5 bg-transparent border-2 border-neon-green text-green-700 dark:text-neon-green font-black uppercase text-[15px] tracking-widest rounded-xl hover:text-black transition-colors duration-300 overflow-hidden flex items-center gap-3 active:scale-95"
+                    {/* Primary CTA — Glassmorphism (ui_ux_agent) */}
+                    <a
+                        href="#contacto"
+                        className="
+              group relative px-10 py-5 rounded-xl
+              bg-zinc-900/50 backdrop-blur-xl
+              border-[0.5px] border-zinc-800
+              text-[#00FF41] font-sans font-black text-[15px] tracking-widest
+              shadow-[0_0_14px_rgba(0,255,65,0.2)]
+              transition-all duration-300
+              hover:border-[#00FF41]
+              hover:shadow-[0_0_30px_rgba(0,255,65,0.5)]
+              hover:bg-[#00FF41]/10
+              hover:text-white
+              active:scale-95
+              overflow-hidden
+              flex items-center gap-3
+            "
+                        aria-label="Agendar consultoría"
                     >
-                        <span className="absolute inset-0 w-0 bg-neon-green transition-all duration-300 ease-out group-hover:w-full" />
-                        <span className="relative z-10 flex items-center gap-3">
-                            RESERVAR MI PLAZA
-                            <ArrowRight className="w-5 h-5" />
+                        {/* Neon fill sweep on hover */}
+                        <span
+                            className="
+                absolute inset-0 w-0 bg-[#00FF41]/20
+                transition-all duration-500 ease-out
+                group-hover:w-full
+              "
+                        />
+                        <span className="relative z-10 flex items-center justify-center gap-2">
+                            Agendar Auditoría
+                            <ArrowRight className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" />
                         </span>
-                    </button>
+                    </a>
 
+                    {/* Secondary CTA */}
                     <button
-                        onClick={() => document.getElementById('como-trabajamos')?.scrollIntoView({ behavior: 'smooth' })}
-                        className="px-10 py-5 bg-transparent text-neon-green font-black uppercase text-[15px] tracking-widest relative overflow-hidden group flex items-center gap-3 active:scale-95"
+                        onClick={() =>
+                            document.getElementById("metodologia")?.scrollIntoView({ behavior: "smooth" })
+                        }
+                        className="
+              px-10 py-5
+              bg-transparent text-[#00FF41]
+              font-sans font-black text-[15px] tracking-widest
+              relative overflow-hidden group
+              flex items-center gap-3
+              active:scale-95
+              transition-colors duration-300
+              hover:text-white
+            "
+                        aria-label="Cómo Trabajamos"
                     >
-                        <span className="relative z-10">VER CÓMO FUNCIONA</span>
-                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neon-green transition-all duration-300 group-hover:w-full" />
+                        <span className="relative z-10">Cómo Trabajamos</span>
+                        <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00FF41] transition-all duration-300 group-hover:w-full" />
                         <ArrowDown className="w-5 h-5 animate-bounce relative z-10" />
                     </button>
                 </motion.div>
-            </div>
+            </motion.div>
 
             {/* Scroll indicator */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 3, duration: 1 }}
-                className="absolute bottom-10 left-1/2 -translate-x-1/2 text-secondary-gray/50 animate-bounce"
+                transition={{ delay: 2.5, duration: 1 }}
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[#00FF41]/40 animate-bounce"
             >
                 <ArrowDown className="w-6 h-6" />
             </motion.div>

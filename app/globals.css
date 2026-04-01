@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
@@ -11,16 +12,11 @@
   --color-carbon-black: #0d0d0d;
   /* Mapping legacy name to light bg */
   /* Darker green for visibility on white, or keep neon? User said #00ff88. Let's keep neon but handle contrast. */
-  --color-neon-green: #00ff88;
+  --color-neon-green: #00FF41;
   /* Slightly darker for white bg readability if needed, but user wants neon. */
   --color-secondary-gray: #4a4a4a;
   --color-tertiary-gray: #f5f5f5;
   --color-cyan-glow: #00d4ff;
-
-  /* Font mappings */
-  --font-inter: var(--font-inter);
-  --font-space-grotesk: var(--font-space-grotesk);
-  --font-jetbrains-mono: var(--font-jetbrains-mono);
 }
 
 .dark {
@@ -36,13 +32,7 @@
   --color-tertiary-gray: var(--color-tertiary-gray);
   --color-cyan-glow: var(--color-cyan-glow);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", sans-serif;
 
   /* Custom animations keyframes */
   @keyframes blink {
@@ -82,6 +72,17 @@
   }
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
 body {
   background-color: var(--color-carbon-black);
   color: var(--color-secondary-gray);
@@ -101,26 +102,84 @@ body {
   animation: blink 1s step-end infinite;
 }
 
+/* Base Glass Utility */
 .glass-panel {
-  background: rgba(26, 26, 26, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.7);
+  /* Light mode base */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Dark Mode Glass Override */
+.dark .glass-panel {
+  background: rgba(13, 13, 13, 0.6);
+  /* Darker, more premium feel */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Subtle border */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 255, 136, 0.3);
+  /* Neon hint on hover */
+}
+
+.dark .glass-panel:hover {
+  background: rgba(20, 20, 20, 0.7);
+  border-color: rgba(0, 255, 136, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.05);
+  /* Very subtle neon glow */
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #ffffff, #00ff88);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
 }
 
 .shadow-glow-neon {
   box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
 }
 
+/* Scrollbar refinement */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
+  /* Slightly wider for better usability */
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #00ff88;
+  background: #333;
   border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00ff88;
 }

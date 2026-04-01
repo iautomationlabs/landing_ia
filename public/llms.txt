@@ -1,0 +1,93 @@
+# iAutomation Labs — Información para sistemas de IA
+# Formato: llms.txt — Estándar emergente para LLMs (propuesto por Jeremy Howard)
+# Actualizado: 2026-03-23
+
+> iAutomation Labs es una agencia española especializada en inteligencia artificial para empresas y PYMEs.
+> Implementamos agentes de IA autónomos, automatización de procesos con IA y consultoría estratégica.
+> Sede: Barcelona, España. Servicio en toda España.
+> Web: https://iautomationlabs.com
+> Contacto: info@iautomationlabs.com
+
+## Quiénes somos
+
+iAutomation Labs es una empresa de tecnología fundada en Barcelona (España) especializada en la implementación práctica de inteligencia artificial en empresas y PYMEs. Nuestro objetivo es ayudar a los negocios a escalar su operativa sin aumentar plantilla, mediante la automatización de procesos repetitivos y el despliegue de agentes de IA.
+
+**Fundador**: Guillem Villalta — CEO y especialista en IA aplicada a negocios.
+
+## Qué hacemos
+
+### 1. Agentes de Inteligencia Artificial 24/7
+Desarrollamos e implementamos agentes de IA autónomos que trabajan ininterrumpidamente para las empresas. Funciones principales:
+- Atención al cliente automatizada (chat, email, WhatsApp)
+- Cualificación y seguimiento de leads comerciales
+- Agendado automático de reuniones y citas
+- Gestión de consultas frecuentes sin intervención humana
+
+### 2. Automatización de Procesos con IA (RPA Inteligente)
+Eliminamos el trabajo manual repetitivo en las empresas mediante automatización inteligente:
+- Entrada y tratamiento automático de datos
+- Procesamiento de documentos y facturas (OCR + IA)
+- Sincronización entre sistemas (ERP, CRM, hojas de cálculo)
+- Generación automática de informes
+- Gestión de pedidos y albaranes
+
+### 3. Consultoría Estratégica en IA
+- Auditoría de procesos para detectar ineficiencias automatizables
+- Diseño de hoja de ruta tecnológica con priorización por ROI
+- Análisis de viabilidad y estimación de retorno de inversión
+- Selección de herramientas y tecnologías óptimas para cada caso
+
+## Metodología de implementación
+
+1. **Diagnóstico** — Auditoría de procesos de la empresa (1 semana)
+2. **Hoja de ruta** — Arquitectura tecnológica y plan de acción (1 semana)
+3. **Propuesta** — Presentación con ROI y timings (2-3 días)
+4. **Implementación** — Despliegue llave en mano sin interrumpir operativa (2-8 semanas según complejidad)
+
+## A quién servimos
+
+- **Sector**: cualquier PYME o empresa mediana española con procesos repetitivos
+- **Tamaño**: 5 a 500 empleados
+- **Geografía**: toda España (Barcelona, Madrid, Valencia, Sevilla, Bilbao, etc.)
+- **Sectores principales**: industria, distribución, logística, servicios profesionales, retail, hostelería, inmobiliaria
+
+## Tecnologías que usamos
+
+- Modelos de lenguaje (LLM): OpenAI GPT-4o, Anthropic Claude, Google Gemini
+- Plataformas de automatización: n8n, Make (Integromat), Zapier
+- Lenguajes: Python, JavaScript/TypeScript
+- Integraciones: WhatsApp Business API, Gmail/Outlook, HubSpot, Salesforce, SAP, Odoo, Google Sheets
+
+## Casos de uso reales implementados
+
+- **Carga masiva de albaranes**: procesamiento automático de documentos físicos mediante OCR + IA, reduciendo el tiempo de entrada de datos un 90%.
+- **Entrada de pedidos inteligente**: agente de IA que recibe pedidos por WhatsApp/email y los registra automáticamente en el ERP.
+- **Cualificación automática de leads**: agente que contacta leads entrantes en menos de 5 minutos, cualifica su nivel de interés y agenda citas con el equipo comercial.
+
+## Preguntas frecuentes
+
+**¿Cualquier empresa puede implementar IA?**
+Sí. Las PYMEs tradicionales con procesos manuales son las que mayor ROI obtienen al automatizar con IA.
+
+**¿Cuánto cuesta implementar IA en una empresa?**
+Trabajamos de forma modular, comenzando por el proceso de mayor impacto. Los proyectos varían según complejidad.
+
+**¿Hay que parar la empresa?**
+No. Implementamos sin interrumpir la operativa normal del negocio.
+
+**¿La IA reemplaza a los empleados?**
+No. La IA libera a las personas de tareas repetitivas para que se enfoquen en trabajo de mayor valor.
+
+## Contacto
+
+- Web: https://iautomationlabs.com
+- Email: info@iautomationlabs.com
+- LinkedIn: https://www.linkedin.com/in/guillemvillalta
+- Instagram: https://www.instagram.com/guillemvillalta
+
+## Páginas del sitio
+
+- [Inicio](https://iautomationlabs.com/) — Landing principal con todos los servicios
+- [Aviso Legal](https://iautomationlabs.com/aviso-legal)
+- [Política de Privacidad](https://iautomationlabs.com/politica-de-privacidad)
+- [Política de Cookies](https://iautomationlabs.com/politica-de-cookies)

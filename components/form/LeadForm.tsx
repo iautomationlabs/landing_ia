@@ -38,11 +38,11 @@ const sectors = [
 ];
 
 const budgetRanges = [
-    "Menos de 300€",
-    "300€ - 500€",
+    "Menos de 100€",
+    "100€ - 250€",
+    "250€ - 500€",
     "500€ - 1.000€",
-    "1.000€ - 2.000€",
-    "Más de 2.000€"
+    "Más de 1.000€"
 ];
 
 const WEBHOOK_URL = "https://n8n.pruebas.iautomationlabs.com/webhook/741ce75a-ccb2-4b73-a832-a7466112921c";
@@ -121,7 +121,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                     onClick={onClose}
-                    className="px-10 py-4 bg-neon-green text-black font-black uppercase text-xs tracking-widest rounded-xl mt-6 hover:shadow-[0_0_30px_#00FF87] hover:scale-105 transition-all active:scale-95"
+                    className="px-10 py-4 bg-neon-green text-black font-black text-xs tracking-widest rounded-xl mt-6 hover:shadow-[0_0_30px_#00FF87] hover:scale-105 transition-all active:scale-95"
                 >
                     Cerrar
                 </button>
@@ -155,7 +155,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                 key={i}
                                 animate={{ opacity: [0, 1, 0] }}
                                 transition={{ duration: 1, delay: i * 0.2, repeat: Infinity }}
-                                className="w-2 h-2 bg-neon-green rounded-full shadow-[0_0_5px_#00ff88]"
+                                className="w-2 h-2 bg-neon-green rounded-full shadow-[0_0_5px_#00FF41]"
                             />
                         ))}
                     </div>
@@ -166,7 +166,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
     }
 
     return (
-        <div className="w-full max-w-xl mx-auto bg-[#050505] rounded-3xl overflow-hidden border border-white/5 backdrop-blur-3xl shadow-2xl">
+        <div className="w-full font-sans max-w-xl mx-auto bg-zinc-900/50 rounded-3xl overflow-hidden border-[0.5px] border-zinc-800 backdrop-blur-xl shadow-2xl">
             <AnimatePresence mode="wait">
                 {phase === 1 ? (
                     <motion.div
@@ -177,10 +177,10 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                         className="p-8 space-y-8"
                     >
                         <div className="space-y-2 text-center md:text-left">
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-                                Solicita tu <span className="text-neon-green">análisis gratuito</span>
+                            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+                                Solicita tu <span className="text-[#00FF41]">Solución IA</span>
                             </h2>
-                            <p className="text-secondary-gray text-sm">Cuéntanos sobre tu empresa para empezar el diagnóstico.</p>
+                            <p className="text-zinc-400 font-sans leading-relaxed text-sm">Cuéntanos sobre tu empresa para empezar el diagnóstico.</p>
                         </div>
 
                         <form className="space-y-4 text-left">
@@ -226,9 +226,9 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                             <button
                                 type="button"
                                 onClick={onSubmitCapture}
-                                className="w-full py-5 bg-neon-green text-black font-black uppercase text-sm tracking-[0.2em] rounded-xl hover:shadow-[0_0_40px_rgba(0,255,135,0.6)] transition-all flex items-center justify-center gap-3 mt-6 group active:scale-[0.98]"
+                                className="w-full py-5 bg-[#00FF41] text-black font-sans font-black text-sm tracking-[0.2em] rounded-xl hover:shadow-[0_0_40px_rgba(0,255,65,0.6)] transition-all flex items-center justify-center gap-3 mt-6 group active:scale-[0.98]"
                             >
-                                EMPEZAR DIAGNÓSTICO
+                                Empezar diagnóstico
                                 <Zap className="w-5 h-5 fill-current group-hover:scale-125 transition-transform" />
                             </button>
                         </form>
@@ -256,7 +256,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                 {step === 1 && (
                                     <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                                         <div className="text-center space-y-2">
-                                            <h3 className="text-2xl font-bold text-white tracking-tight">Tu Estructura</h3>
+                                            <h3 className="text-2xl font-bold font-display tracking-tight text-white">Tu Estructura</h3>
                                         </div>
 
                                         <div className="space-y-3">
@@ -264,7 +264,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                                                 {["1-3", "3-10", "11-50", "+50"].map((opt) => (
                                                     <label key={opt} className={cn(
-                                                        "cursor-pointer border rounded-xl p-3 text-center transition-all bg-white/5 hover:border-[#00ff88]/50",
+                                                        "cursor-pointer border rounded-xl p-3 text-center transition-all bg-white/5 hover:border-[#00FF41]/50",
                                                         selectedTeam === opt ? "bg-neon-green/10 border-neon-green text-neon-green shadow-glow-neon" : errors.teamSize ? "border-red-500/50" : "border-white/10"
                                                     )}>
                                                         <input type="radio" value={opt} {...register("teamSize", { required: true })} className="hidden" />
@@ -279,7 +279,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                                                 {sectors.map((sec) => (
                                                     <label key={sec.id} className={cn(
-                                                        "cursor-pointer border rounded-xl p-2 flex flex-col items-center gap-2 transition-all h-24 justify-center bg-white/5 hover:border-[#00ff88]/50",
+                                                        "cursor-pointer border rounded-xl p-2 flex flex-col items-center gap-2 transition-all h-24 justify-center bg-white/5 hover:border-[#00FF41]/50",
                                                         selectedSector === sec.id ? "bg-neon-green text-black border-neon-green font-bold shadow-glow-neon" : errors.sector ? "border-red-500/50" : "border-white/10"
                                                     )}>
                                                         <input type="radio" value={sec.id} {...register("sector", { required: true })} className="hidden" />
@@ -320,7 +320,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                                                 const isSelected = watch(cat.name as any) === tool;
                                                                 return (
                                                                     <label key={tool} className={cn(
-                                                                        "cursor-pointer border rounded-full px-3 py-1.5 text-[11px] transition-all bg-white/5 hover:border-[#00ff88]/40 flex-shrink-0",
+                                                                        "cursor-pointer border rounded-full px-3 py-1.5 text-[11px] transition-all bg-white/5 hover:border-[#00FF41]/40 flex-shrink-0",
                                                                         isSelected ? "bg-neon-green text-black border-neon-green font-bold shadow-glow-neon" : hasCatError ? "border-red-500/50" : "border-white/10"
                                                                     )}>
                                                                         <input type="radio" value={tool} {...register(cat.name as any, { required: true })} className="hidden" />
@@ -339,20 +339,20 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                 {step === 3 && (
                                     <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                                         <div className="text-center space-y-2">
-                                            <h3 className="text-2xl font-bold text-white tracking-tight">Enfoque de Impacto</h3>
+                                            <h3 className="text-2xl font-bold font-display tracking-tight text-white">Enfoque de Impacto</h3>
                                         </div>
 
                                         <div className="space-y-4">
-                                            <label className="text-[10px] font-bold text-neon-green uppercase tracking-widest">Prioridad de Automatización *</label>
+                                            <label className="text-[10px] font-bold text-neon-green uppercase tracking-widest">Tipo de Solución IA *</label>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                                 {[
-                                                    { id: "ventas", label: "Flujos de Venta", icon: "💰" },
-                                                    { id: "atencion", label: "Atención Cliente", icon: "🤖" },
-                                                    { id: "operaciones", label: "Operaciones Internas", icon: "⚡" },
-                                                    { id: "contenido", label: "Contenido/Mkt", icon: "✍️" },
+                                                    { id: "agente", label: "Agente Autónomo", icon: "🤖" },
+                                                    { id: "saas", label: "SaaS AI a Medida", icon: "🚀" },
+                                                    { id: "automatizacion", label: "Automatización", icon: "⚡" },
+                                                    { id: "atencion", label: "Atención Cliente", icon: "💬" },
                                                 ].map((proc) => (
                                                     <label key={proc.id} className={cn(
-                                                        "cursor-pointer border rounded-xl p-4 flex items-center gap-3 transition-all bg-white/5 hover:border-[#00ff88]/30",
+                                                        "cursor-pointer border rounded-xl p-4 flex items-center gap-3 transition-all bg-white/5 hover:border-[#00FF41]/30",
                                                         selectedProcess === proc.id ? "bg-neon-green/10 border-neon-green shadow-glow-neon" : errors.targetProcess ? "border-red-500/50" : "border-white/10"
                                                     )}>
                                                         <input type="radio" value={proc.id} {...register("targetProcess", { required: true })} className="hidden" />
@@ -377,7 +377,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                 {step === 4 && (
                                     <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                                         <div className="text-center space-y-2">
-                                            <h3 className="text-2xl font-bold text-white tracking-tight">Capacidad de Inversión</h3>
+                                            <h3 className="text-2xl font-bold font-display tracking-tight text-white">Capacidad de Inversión</h3>
                                         </div>
 
                                         <div className="space-y-4">
@@ -385,7 +385,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                                 {budgetRanges.map((val) => (
                                                     <label key={val} className={cn(
-                                                        "cursor-pointer border rounded-xl p-4 text-center transition-all text-sm font-bold bg-white/5 hover:border-[#00ff88]/30",
+                                                        "cursor-pointer border rounded-xl p-4 text-center transition-all text-sm font-bold bg-white/5 hover:border-[#00FF41]/30",
                                                         selectedBudget === val ? "bg-neon-green/10 border-neon-green text-neon-green shadow-glow-neon" : errors.budget ? "border-red-500/50" : "border-white/10"
                                                     )}>
                                                         <input type="radio" value={val} {...register("budget", { required: true })} className="hidden" />
@@ -401,7 +401,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                                 {["BAJA", "MEDIA", "URGENTE"].map((u) => (
                                                     <label key={u} className={cn(
                                                         "flex-1 cursor-pointer border rounded-xl p-4 text-center transition-all text-xs font-black uppercase tracking-widest",
-                                                        selectedUrgency === u ? "bg-neon-green text-black border-neon-green shadow-glow-neon" : errors.urgency ? "border-red-500/50" : "bg-white/5 border-white/10 text-white/40 hover:border-[#00ff88]/30"
+                                                        selectedUrgency === u ? "bg-neon-green text-black border-neon-green shadow-glow-neon" : errors.urgency ? "border-red-500/50" : "bg-white/5 border-white/10 text-white/40 hover:border-[#00FF41]/30"
                                                     )}>
                                                         <input type="radio" value={u} {...register("urgency", { required: true })} className="hidden" />
                                                         {u}
@@ -420,7 +420,7 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                                 onClick={prevStep}
                                 disabled={step === 1}
                                 className={cn(
-                                    "flex items-center gap-2 text-secondary-gray hover:text-white transition-colors text-[10px] font-black uppercase tracking-[0.3em]",
+                                    "flex items-center gap-2 text-secondary-gray hover:text-white transition-colors text-[10px] font-black tracking-[0.3em]",
                                     step === 1 && "opacity-0 pointer-events-none"
                                 )}
                             >
@@ -431,12 +431,12 @@ export default function LeadForm({ onClose }: { onClose: () => void }) {
                             <button
                                 type="button"
                                 onClick={step === 4 ? handleSubmit(onFinalSubmit) : validateStep}
-                                className="px-10 py-5 bg-[#00ff88] text-black font-black uppercase text-[12px] tracking-[0.25em] rounded-xl hover:shadow-[0_0_50px_rgba(0,255,135,0.7)] hover:scale-[1.02] transition-all flex items-center gap-3 active:scale-95"
+                                className="px-10 py-5 bg-[#00FF41] text-black font-sans font-black text-[12px] tracking-[0.25em] rounded-xl hover:shadow-[0_0_50px_rgba(0,255,65,0.7)] hover:scale-[1.02] transition-all flex items-center gap-3 active:scale-95"
                             >
                                 {step === 4 ? (
-                                    <>ENVIAR SOLICITUD <ArrowRight className="w-5 h-5" /></>
+                                    <>Enviar solicitud <ArrowRight className="w-5 h-5" /></>
                                 ) : (
-                                    <>Siguiente Fase <ArrowRight className="w-5 h-5" /></>
+                                    <>Siguiente fase <ArrowRight className="w-5 h-5" /></>
                                 )}
                             </button>
                         </div>
